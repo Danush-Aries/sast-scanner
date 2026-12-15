@@ -1,6 +1,6 @@
-# SentrySAST — Semgrep + AST + Entropy, With Claude Writing the Fix
+# SentrySAST — Static application security testing
 
-> **A SOC-grade static analysis tool for Python: Semgrep rules + AST traversal + Shannon-entropy secret scanning, with every finding enriched by a plain-English Claude explanation and a concrete remediation snippet. Ships as CLI, REST API, and a React dashboard. Exports SARIF 2.1 for GitHub Code Scanning.**
+> **A static analysis tool for Python: Semgrep rules + AST traversal + Shannon-entropy secret scanning, with every finding enriched by a plain-English Claude explanation and a concrete remediation snippet. Ships as CLI, REST API, and a React dashboard. Exports SARIF 2.1 for GitHub Code Scanning.**
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/Danush-Aries/sast-scanner/ci.yml?branch=main&style=flat-square" alt="build">
@@ -14,7 +14,7 @@
 
 Semgrep flags a `subprocess.call(user_input, shell=True)` — great, but the next dev on the ticket still has to open a browser, read OWASP, and figure out whether that line is exploitable in this codebase. SentrySAST closes that gap: after the three parallel scanners (Semgrep rules + `ast` traversal + Shannon-entropy secret detection) run, every finding is piped through `claude-haiku-4-5` with prompt caching, which returns a Critical/High/Medium/Low risk label, a plain-English explanation, and a concrete fix. Output is SARIF 2.1 so GitHub Advanced Security, VS Code SARIF Viewer, and every SIEM dashboard already know how to read it.
 
-## Try it in 60 seconds
+## Quickstart
 
 ```bash
 git clone https://github.com/Danush-Aries/sast-scanner.git
